@@ -32,9 +32,24 @@ export async function generateMetadata({
   if (!property) {
     return { title: "Property Not Found" };
   }
+  const description = `${property.title} in ${property.location.area}, ${property.location.city} — ${formatNaira(property.price)}.`;
+  const primaryImage = property.images[0];
+
   return {
     title: property.title,
-    description: `${property.title} in ${property.location.area}, ${property.location.city} — ${formatNaira(property.price)}.`,
+    description,
+    openGraph: {
+      title: property.title,
+      description,
+      url: `/properties/${property.slug}`,
+      images: primaryImage ? [{ url: primaryImage, alt: property.title }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: property.title,
+      description,
+      images: primaryImage ? [primaryImage] : undefined,
+    },
   };
 }
 

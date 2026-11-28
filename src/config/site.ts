@@ -4,7 +4,9 @@ export const siteConfig = {
   tagline: "Architectural homes & discreet property advisory.",
   description:
     "MAVQESTRA PROPERTIES — curated residential sales, lettings, and property valuation across Lagos and Abuja, Nigeria.",
-  url: "https://mavqestra.example", // TODO(client): replace with production domain
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    "https://mavqestra-properties.vercel.app",
 
   // TODO(client): replace with official WhatsApp number (international format, digits only)
   whatsappNumber: "2349033069636",
