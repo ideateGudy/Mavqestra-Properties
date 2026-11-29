@@ -47,7 +47,7 @@ export function PropertyCard({ property, className = "" }: PropertyCardProps) {
   const images =
     property.images.length > 0
       ? property.images
-      : ["/images/properties/prop-01.jpg"];
+      : ["/images/properties/prop-01.webp"];
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const touchStartX = useRef<number | null>(null);

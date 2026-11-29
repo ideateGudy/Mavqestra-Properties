@@ -14,7 +14,7 @@ export const properties: Property[] = [
     bathrooms: 6,
     toilets: 7,
     sizeSqm: 920,
-    images: ["/images/properties/prop-01.jpg", "/images/properties/prop-02.jpg"],
+    images: ["/images/properties/prop-01.webp", "/images/properties/prop-02.webp"],
     description:
       "Placeholder listing: five-bedroom contemporary detached residence with double-height living volume, private pool courtyard, and two-room staff quarters.",
     features: [
@@ -39,7 +39,7 @@ export const properties: Property[] = [
     bathrooms: 6,
     toilets: 7,
     sizeSqm: 1100,
-    images: ["/images/properties/prop-02.jpg", "/images/properties/prop-03.jpg"],
+    images: ["/images/properties/prop-02.webp", "/images/properties/prop-03.webp"],
     description:
       "Placeholder listing: elevated six-bedroom villa with limestone facade, private cinema, landscaped gardens, and gatehouse security.",
     features: [
@@ -64,7 +64,7 @@ export const properties: Property[] = [
     bathrooms: 4,
     toilets: 5,
     sizeSqm: 430,
-    images: ["/images/properties/prop-03.jpg", "/images/properties/prop-04.jpg"],
+    images: ["/images/properties/prop-03.webp", "/images/properties/prop-04.webp"],
     description:
       "Placeholder listing: full-floor penthouse overlooking the Atlantic shoreline with wrap-around terrace, private lift lobby, and concierge desk.",
     features: [
@@ -88,7 +88,7 @@ export const properties: Property[] = [
     bathrooms: 4,
     toilets: 5,
     sizeSqm: 480,
-    images: ["/images/properties/prop-04.jpg", "/images/properties/prop-05.jpg"],
+    images: ["/images/properties/prop-04.webp", "/images/properties/prop-05.webp"],
     description:
       "Placeholder listing: architect-designed semi-detached duplex currently in finishing stage, featuring cantilevered balconies and smart-home wiring.",
     features: [
@@ -110,9 +110,9 @@ export const properties: Property[] = [
     location: { area: "Banana Island", city: "Lagos", state: "Lagos" },
     sizeSqm: 1500,
     images: [
-      "/images/properties/prop-05.jpg",
-      "/images/properties/prop-01.jpg",
-      "/images/properties/prop-02.jpg",
+      "/images/properties/prop-05.webp",
+      "/images/properties/prop-01.webp",
+      "/images/properties/prop-02.webp",
     ],
     description:
       "Placeholder listing: prime fenced residential plot with direct lagoon frontage and verified Governor's Consent.",
@@ -138,8 +138,8 @@ export const properties: Property[] = [
     toilets: 5,
     sizeSqm: 380,
     images: [
-      "/images/properties/prop-06.jpg",
-      "/images/properties/prop-03.jpg",
+      "/images/properties/prop-06.webp",
+      "/images/properties/prop-03.webp",
     ],
     description:
       "Placeholder listing: four-bedroom corner terrace inside a quiet gated enclave with private courtyard and dedicated backup generator.",
@@ -166,8 +166,8 @@ export const properties: Property[] = [
     toilets: 4,
     sizeSqm: 290,
     images: [
-      "/images/properties/prop-01.jpg",
-      "/images/properties/prop-03.jpg",
+      "/images/properties/prop-01.webp",
+      "/images/properties/prop-03.webp",
     ],
     description:
       "Placeholder listing: three-bedroom high-rise apartment with floor-to-ceiling glazing, district cooling, and underground parking.",
@@ -193,8 +193,8 @@ export const properties: Property[] = [
     toilets: 6,
     sizeSqm: 610,
     images: [
-      "/images/properties/prop-02.jpg",
-      "/images/properties/prop-04.jpg",
+      "/images/properties/prop-02.webp",
+      "/images/properties/prop-04.webp",
     ],
     description:
       "Placeholder listing: split-level hillside duplex designed for natural cross-ventilation and panoramic views over Abuja.",
@@ -218,8 +218,8 @@ export const properties: Property[] = [
     location: { area: "Ikoyi", city: "Lagos", state: "Lagos" },
     sizeSqm: 850,
     images: [
-      "/images/properties/prop-03.jpg",
-      "/images/properties/prop-05.jpg",
+      "/images/properties/prop-03.webp",
+      "/images/properties/prop-05.webp",
     ],
     description:
       "Placeholder listing: Grade-A boutique office building suited to family offices, private wealth practices, or design studios.",
@@ -245,8 +245,8 @@ export const properties: Property[] = [
     toilets: 5,
     sizeSqm: 340,
     images: [
-      "/images/properties/prop-04.jpg",
-      "/images/properties/prop-06.jpg",
+      "/images/properties/prop-04.webp",
+      "/images/properties/prop-06.webp",
     ],
     description:
       "Placeholder listing: recently closed four-bedroom terrace residence two minutes from Landmark Beachfront.",
@@ -271,8 +271,8 @@ export const properties: Property[] = [
     toilets: 4,
     sizeSqm: 260,
     images: [
-      "/images/properties/prop-05.jpg",
-      "/images/properties/prop-03.jpg",
+      "/images/properties/prop-05.webp",
+      "/images/properties/prop-03.webp",
     ],
     description:
       "Placeholder listing: three-bedroom serviced apartment in central Wuse II with private balcony and strong rental yield.",
@@ -297,8 +297,8 @@ export const properties: Property[] = [
     toilets: 5,
     sizeSqm: 410,
     images: [
-      "/images/properties/prop-06.jpg",
-      "/images/properties/prop-04.jpg",
+      "/images/properties/prop-06.webp",
+      "/images/properties/prop-04.webp",
     ],
     description:
       "Placeholder listing: four-bedroom fully detached family home in a serene, flood-free estate off Chevron Drive.",
@@ -321,19 +321,19 @@ export interface PropertyFeatureMedia {
 const FEATURE_IMAGE_RULES: { keywords: string[]; image: string }[] = [
   {
     keywords: ["pool", "lap pool"],
-    image: "/images/properties/pool.jpg",
+    image: "/images/properties/pool.webp",
   },
   {
     keywords: ["kitchen", "pantry", "appliances"],
-    image: "/images/properties/kitchen.jpg",
+    image: "/images/properties/kitchen.webp",
   },
   {
     keywords: ["bedroom", "en-suite", "staff quarters"],
-    image: "/images/properties/bedroom.jpg",
+    image: "/images/properties/bedroom.webp",
   },
   {
     keywords: ["bathroom", "tub", "shower"],
-    image: "/images/properties/bathroom.jpg",
+    image: "/images/properties/bathroom.webp",
   },
   {
     keywords: [
@@ -349,7 +349,7 @@ const FEATURE_IMAGE_RULES: { keywords: string[]; image: string }[] = [
       "concierge",
       "elevator",
     ],
-    image: "/images/properties/prop-03.jpg",
+    image: "/images/properties/prop-03.webp",
   },
   {
     keywords: [
@@ -360,7 +360,7 @@ const FEATURE_IMAGE_RULES: { keywords: string[]; image: string }[] = [
       "immediate build",
       "rooftop",
     ],
-    image: "/images/properties/prop-05.jpg",
+    image: "/images/properties/prop-05.webp",
   },
   {
     keywords: [
@@ -375,7 +375,7 @@ const FEATURE_IMAGE_RULES: { keywords: string[]; image: string }[] = [
       "milestone",
       "completion",
     ],
-    image: "/images/properties/prop-04.jpg",
+    image: "/images/properties/prop-04.webp",
   },
   {
     keywords: [
@@ -388,18 +388,18 @@ const FEATURE_IMAGE_RULES: { keywords: string[]; image: string }[] = [
       "fibre",
       "access control",
     ],
-    image: "/images/properties/prop-06.jpg",
+    image: "/images/properties/prop-06.webp",
   },
   {
     keywords: ["certificate", "consent", "hillside", "address", "yield"],
-    image: "/images/properties/prop-02.jpg",
+    image: "/images/properties/prop-02.webp",
   },
 ];
 
 export function getPropertyFeatureMedia(
   property: Property
 ): PropertyFeatureMedia[] {
-  const fallback = property.images[0] ?? "/images/properties/prop-01.jpg";
+  const fallback = property.images[0] ?? "/images/properties/prop-01.webp";
   return property.features.map((label) => {
     const lower = label.toLowerCase();
     const matched = FEATURE_IMAGE_RULES.find((rule) =>
@@ -422,7 +422,7 @@ export function getPropertyGallerySections(
   const exteriorImages =
     property.images.length > 0
       ? property.images
-      : ["/images/properties/prop-01.jpg"];
+      : ["/images/properties/prop-01.webp"];
 
   const featureImages = Array.from(
     new Set(getPropertyFeatureMedia(property).map((f) => f.image))
@@ -448,19 +448,19 @@ export function getPropertyGallerySections(
     },
     {
       label: "Living & Reception",
-      images: ["/images/properties/prop-03.jpg", exteriorImages[0]],
+      images: ["/images/properties/prop-03.webp", exteriorImages[0]],
     },
     {
       label: "Bedrooms",
-      images: ["/images/properties/bedroom.jpg"],
+      images: ["/images/properties/bedroom.webp"],
     },
     {
       label: "Bathrooms",
-      images: ["/images/properties/bathroom.jpg"],
+      images: ["/images/properties/bathroom.webp"],
     },
     {
       label: "Kitchen",
-      images: ["/images/properties/kitchen.jpg"],
+      images: ["/images/properties/kitchen.webp"],
     },
     {
       label: "Features & Infrastructure",

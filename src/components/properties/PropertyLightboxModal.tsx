@@ -29,6 +29,19 @@ import { detectCapabilitySignals } from "@/lib/capability";
 
 let cachedBaseFallback: boolean | null = null;
 
+const PANORAMA_MAP: Record<string, string> = {
+  "/images/properties/bathroom.webp": "/images/properties/360/bathroom-360.webp",
+  "/images/properties/bedroom.webp": "/images/properties/360/bedroom-360.webp",
+  "/images/properties/kitchen.webp": "/images/properties/360/kitchen-360.webp",
+  "/images/properties/pool.webp": "/images/properties/360/pool-360.webp",
+  "/images/properties/prop-01.webp": "/images/properties/360/prop-01-360.webp",
+  "/images/properties/prop-02.webp": "/images/properties/360/prop-02-360.webp",
+  "/images/properties/prop-03.webp": "/images/properties/360/prop-03-360.webp",
+  "/images/properties/prop-04.webp": "/images/properties/360/prop-04-360.webp",
+  "/images/properties/prop-05.webp": "/images/properties/360/prop-05-360.webp",
+  "/images/properties/prop-06.webp": "/images/properties/360/prop-06-360.webp",
+};
+
 function getPanoramaFallback(contextLost: boolean): boolean {
   if (contextLost) return true;
   if (cachedBaseFallback === null) {
@@ -73,10 +86,11 @@ export function PropertyLightboxModal({
   const touchStartX = useRef<number | null>(null);
   const stripRef = useRef<HTMLDivElement>(null);
 
-  const safeImages = images.length > 0 ? images : ["/images/properties/prop-01.jpg"];
+  const safeImages = images.length > 0 ? images : ["/images/properties/prop-01.webp"];
   const safeIndex = ((activeIndex % safeImages.length) + safeImages.length) % safeImages.length;
   const flatSrc = safeImages[safeIndex];
-  const panoramaSrc = panoramaImages?.[safeIndex] ?? flatSrc;
+  const panoramaSrc =
+    panoramaImages?.[safeIndex] ?? PANORAMA_MAP[flatSrc] ?? flatSrc;
   const hasMultiple = safeImages.length > 1;
 
   const useFallback = useSyncExternalStore(

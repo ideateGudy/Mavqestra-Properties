@@ -18,7 +18,7 @@ export function PropertyGallery({
   title,
 }: PropertyGalleryProps) {
   const safeImages = useMemo(
-    () => (images.length > 0 ? images : ["/images/properties/prop-01.jpg"]),
+    () => (images.length > 0 ? images : ["/images/properties/prop-01.webp"]),
     [images]
   );
   const [activeIndex, setActiveIndex] = useState(0);
