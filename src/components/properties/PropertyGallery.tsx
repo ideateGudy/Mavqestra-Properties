@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Compass, Expand, X } from "lucide-react";
+import { Compass, Expand, X } from "lucide-react";
 import type { PropertyGallerySection } from "@/types";
+import { PropertyLightboxModal } from "@/components/properties/PropertyLightboxModal";
 
 interface PropertyGalleryProps {
   images: string[];
@@ -25,7 +26,6 @@ export function PropertyGallery({
   const [lightboxImages, setLightboxImages] = useState<string[]>(safeImages);
   const [exploreOpen, setExploreOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
-  const touchStartX = useRef<number | null>(null);
 
   const allSectionImages = useMemo(() => {
     const seen = new Set<string>();
@@ -46,13 +46,6 @@ export function PropertyGallery({
     return sections.filter((s) => s.label === selectedCategory);
   }, [sections, selectedCategory]);
 
-  const prev = () =>
-    setActiveIndex(
-      (i) => (i - 1 + lightboxImages.length) % lightboxImages.length
-    );
-  const next = () =>
-    setActiveIndex((i) => (i + 1) % lightboxImages.length);
-
   const openMainLightbox = (idx: number) => {
     setLightboxImages(safeImages);
     setActiveIndex(idx);
@@ -67,34 +60,11 @@ export function PropertyGallery({
     setLightboxOpen(true);
   };
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0]?.clientX ?? null;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null || lightboxImages.length <= 1) return;
-    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
-    const delta = endX - touchStartX.current;
-    touchStartX.current = null;
-    if (Math.abs(delta) < 40) return;
-    if (delta > 0) prev();
-    else next();
-  };
-
   useEffect(() => {
-    if (!lightboxOpen && !exploreOpen) return;
+    if (!exploreOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setLightboxOpen(false);
         setExploreOpen(false);
-      }
-      if (lightboxOpen) {
-        if (e.key === "ArrowLeft")
-          setActiveIndex(
-            (i) => (i - 1 + lightboxImages.length) % lightboxImages.length
-          );
-        if (e.key === "ArrowRight")
-          setActiveIndex((i) => (i + 1) % lightboxImages.length);
       }
     };
     document.body.style.overflow = "hidden";
@@ -103,7 +73,7 @@ export function PropertyGallery({
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
-  }, [lightboxOpen, exploreOpen, lightboxImages.length]);
+  }, [exploreOpen]);
 
   return (
     <div className="space-y-4">
@@ -304,80 +274,15 @@ export function PropertyGallery({
         </div>
       )}
 
-      {/* Lightbox modal */}
-      {lightboxOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${title} image gallery`}
-          className="fixed inset-0 z-[100] flex flex-col bg-basalt text-ivory"
-          onClick={() => setLightboxOpen(false)}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-        >
-          <div
-            className="relative z-20 flex shrink-0 items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="min-w-0">
-              <p className="truncate font-display text-xl text-ivory sm:text-2xl">
-                {title}
-              </p>
-              {lightboxImages.length > 1 && (
-                <p className="text-xs text-stone">
-                  Photo {activeIndex + 1} of {lightboxImages.length}
-                </p>
-              )}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setLightboxOpen(false)}
-              aria-label="Close gallery"
-              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-ivory/20 bg-basalt/80 text-ivory backdrop-blur-sm hover:border-ember"
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div
-            className="relative flex min-h-0 w-full flex-1 items-center justify-center gap-4 px-2 pb-4 sm:px-6 sm:pb-6"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {lightboxImages.length > 1 && (
-              <button
-                type="button"
-                onClick={prev}
-                aria-label="Previous image"
-                className="absolute top-1/2 left-3 z-20 inline-flex min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center rounded-full border border-ivory/20 bg-basalt/70 text-ivory backdrop-blur-sm hover:border-ember sm:static sm:shrink-0 sm:translate-y-0 sm:bg-basalt/80"
-              >
-                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-              </button>
-            )}
-
-            <div className="relative h-full min-h-0 w-full min-w-0 flex-1 overflow-hidden">
-              <Image
-                src={lightboxImages[activeIndex]}
-                alt={`${title} — full view ${activeIndex + 1}`}
-                fill
-                sizes="100vw"
-                className="object-contain"
-              />
-            </div>
-
-            {lightboxImages.length > 1 && (
-              <button
-                type="button"
-                onClick={next}
-                aria-label="Next image"
-                className="absolute top-1/2 right-3 z-20 inline-flex min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center rounded-full border border-ivory/20 bg-basalt/70 text-ivory backdrop-blur-sm hover:border-ember sm:static sm:shrink-0 sm:translate-y-0 sm:bg-basalt/80"
-              >
-                <ChevronRight className="h-5 w-5" aria-hidden="true" />
-              </button>
-            )}
-          </div>
-        </div>
-      )}
+      {/* Lightbox modal with Photo / 360° view toggle */}
+      <PropertyLightboxModal
+        open={lightboxOpen}
+        onClose={() => setLightboxOpen(false)}
+        title={title}
+        images={lightboxImages}
+        activeIndex={activeIndex}
+        onChangeIndex={setActiveIndex}
+      />
     </div>
   );
 }

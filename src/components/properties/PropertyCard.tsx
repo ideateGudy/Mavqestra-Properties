@@ -1,22 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight,
   Bath,
   BedDouble,
   ChevronLeft,
   ChevronRight,
   Maximize2,
   MessageCircle,
-  X,
 } from "lucide-react";
 import type { Property, PropertyStatus } from "@/types";
 import { formatNaira } from "@/lib/format";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { PropertyLightboxModal } from "@/components/properties/PropertyLightboxModal";
 
 const statusStyles: Record<
   PropertyStatus,
@@ -85,23 +83,6 @@ export function PropertyCard({ property, className = "" }: PropertyCardProps) {
       nextImage();
     }
   };
-
-  useEffect(() => {
-    if (!lightboxOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightboxOpen(false);
-      if (e.key === "ArrowLeft" && hasMultiple)
-        setActiveIndex((i) => (i - 1 + images.length) % images.length);
-      if (e.key === "ArrowRight" && hasMultiple)
-        setActiveIndex((i) => (i + 1) % images.length);
-    };
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [lightboxOpen, hasMultiple, images.length]);
 
   return (
     <>
@@ -233,90 +214,15 @@ export function PropertyCard({ property, className = "" }: PropertyCardProps) {
         </div>
       </article>
 
-      {lightboxOpen &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${property.title} photo gallery`}
-            className="fixed inset-0 z-[100] flex flex-col bg-basalt text-ivory"
-            onClick={() => setLightboxOpen(false)}
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-          >
-            <div
-              className="relative z-20 flex shrink-0 items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="min-w-0">
-                <p className="truncate font-display text-xl text-ivory sm:text-2xl">
-                  {property.title}
-                </p>
-                <p className="text-xs text-stone">
-                  Photo {activeIndex + 1} of {images.length}
-                </p>
-              </div>
-
-              <div className="flex shrink-0 items-center gap-2">
-                <Link
-                  href={`/properties/${property.slug}`}
-                  onClick={(e) => e.stopPropagation()}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-ember px-4 text-xs font-medium text-basalt"
-                >
-                  <span>View property</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => setLightboxOpen(false)}
-                  aria-label="Close gallery"
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-ivory/20 bg-basalt/80 text-ivory backdrop-blur-sm hover:border-ember"
-                >
-                  <X className="h-5 w-5" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            <div
-              className="relative flex min-h-0 w-full flex-1 items-center justify-center gap-3 px-2 pb-4 sm:px-6 sm:pb-6"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {hasMultiple && (
-                <button
-                  type="button"
-                  onClick={prevImage}
-                  aria-label="Previous image"
-                  className="absolute top-1/2 left-3 z-20 inline-flex min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center rounded-full border border-ivory/20 bg-basalt/70 text-ivory backdrop-blur-sm hover:border-ember sm:static sm:shrink-0 sm:translate-y-0 sm:bg-basalt/80"
-                >
-                  <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-                </button>
-              )}
-
-              <div className="relative h-full min-h-0 w-full min-w-0 flex-1 overflow-hidden">
-                <Image
-                  src={images[activeIndex]}
-                  alt={`${property.title} — full view ${activeIndex + 1}`}
-                  fill
-                  sizes="100vw"
-                  className="object-contain"
-                />
-              </div>
-
-              {hasMultiple && (
-                <button
-                  type="button"
-                  onClick={nextImage}
-                  aria-label="Next image"
-                  className="absolute top-1/2 right-3 z-20 inline-flex min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center rounded-full border border-ivory/20 bg-basalt/70 text-ivory backdrop-blur-sm hover:border-ember sm:static sm:shrink-0 sm:translate-y-0 sm:bg-basalt/80"
-                >
-                  <ChevronRight className="h-5 w-5" aria-hidden="true" />
-                </button>
-              )}
-            </div>
-          </div>,
-          document.body
-        )}
+      <PropertyLightboxModal
+        open={lightboxOpen}
+        onClose={() => setLightboxOpen(false)}
+        title={property.title}
+        images={images}
+        activeIndex={activeIndex}
+        onChangeIndex={setActiveIndex}
+        propertyHref={`/properties/${property.slug}`}
+      />
     </>
   );
 }
