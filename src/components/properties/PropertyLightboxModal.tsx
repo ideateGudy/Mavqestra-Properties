@@ -207,23 +207,28 @@ export function PropertyLightboxModal({
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Top header bar */}
+      {/* Top header bar (floating HUD overlay in 360° mode for true edge-to-edge fullscreen) */}
       <div
-        className="relative z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-ivory/10 px-4 py-3 sm:px-6 sm:py-4"
+        className={[
+          "z-20 flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4",
+          viewMode === "360"
+            ? "pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-basalt/85 via-basalt/45 to-transparent"
+            : "relative shrink-0 border-b border-ivory/10",
+        ].join(" ")}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="min-w-0">
+        <div className="pointer-events-auto min-w-0">
           <p className="truncate font-display text-lg text-ivory sm:text-2xl">
             {title}
           </p>
           {hasMultiple && (
-            <p className="text-xs text-stone">
+            <p className="text-xs text-ivory/75">
               Photo {safeIndex + 1} of {safeImages.length}
             </p>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="pointer-events-auto flex flex-wrap items-center gap-2">
           <ViewerModeControls
             is3D={viewMode === "360"}
             autoOrbit={autoOrbit}
@@ -259,7 +264,10 @@ export function PropertyLightboxModal({
 
       {/* Main viewport stage */}
       <div
-        className="relative flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden"
+        className={[
+          "flex min-h-0 w-full items-center justify-center overflow-hidden",
+          viewMode === "360" ? "absolute inset-0" : "relative flex-1",
+        ].join(" ")}
         onClick={(e) => e.stopPropagation()}
       >
         {viewMode === "photo" ? (
@@ -341,19 +349,19 @@ export function PropertyLightboxModal({
         )}
       </div>
 
-      {/* Bottom 360° controls bar */}
+      {/* Bottom 360° controls bar (floating HUD overlay) */}
       {viewMode === "360" && (
         <div
-          className="relative z-20 flex shrink-0 flex-wrap items-center justify-center gap-2 border-t border-ivory/10 bg-graphite px-4 py-2.5 sm:justify-between sm:px-6 sm:py-3"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-wrap items-center justify-center gap-2 bg-gradient-to-t from-basalt/85 via-basalt/45 to-transparent px-4 py-3 sm:justify-between sm:px-6 sm:py-4"
           onClick={(e) => e.stopPropagation()}
         >
-          <p className="hidden text-xs text-stone md:block">
+          <p className="pointer-events-auto hidden text-xs text-ivory/80 md:block">
             {useFallback
               ? "Lightweight panorama strip · Drag or use arrow keys"
               : "360° view · Drag or use arrow keys to look around"}
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+          <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => pan(-20, 0)}
