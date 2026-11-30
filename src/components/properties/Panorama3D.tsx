@@ -90,6 +90,10 @@ export function Panorama3D({
     const mesh = new THREE.Mesh(geometry, material);
     scene.add(mesh);
 
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(width, height);
+
     const textureLoader = new THREE.TextureLoader();
     let loadedTexture: THREE.Texture | null = null;
     let disposed = false;
@@ -104,6 +108,9 @@ export function Panorama3D({
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.wrapS = THREE.RepeatWrapping;
         tex.wrapT = THREE.ClampToEdgeWrapping;
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
         tex.needsUpdate = true;
         loadedTexture = tex;
         material.color.set("#ffffff");
@@ -115,10 +122,6 @@ export function Panorama3D({
         // Keep dark background on load failure
       }
     );
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-    renderer.setSize(width, height);
 
     const domElement = renderer.domElement;
     domElement.style.width = "100%";

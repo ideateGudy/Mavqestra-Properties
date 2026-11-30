@@ -21,24 +21,26 @@ interface ViewerModeControlsProps {
   is3D: boolean;
   label3D?: string;
   autoOrbit: boolean;
+  showAutoOrbit?: boolean;
   onSelectPhoto: () => void;
   onSelect3D: () => void;
   onToggleAutoOrbit: () => void;
 }
 
 /**
- * Shared Photo / 360° mode switcher and Auto Orbit toggle for property lightboxes.
+ * Shared Photo / 360° mode switcher and optional Auto Orbit toggle for property lightboxes.
  */
 export function ViewerModeControls({
   is3D,
   label3D = "360° view",
   autoOrbit,
+  showAutoOrbit = false,
   onSelectPhoto,
   onSelect3D,
   onToggleAutoOrbit,
 }: ViewerModeControlsProps) {
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-1.5">
       <div
         role="group"
         aria-label="Viewer mode"
@@ -49,38 +51,38 @@ export function ViewerModeControls({
           aria-pressed={!is3D}
           onClick={onSelectPhoto}
           className={[
-            "inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:min-h-[44px] sm:text-sm",
+            "inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors",
             !is3D
               ? "bg-ember text-basalt"
               : "text-ivory/80 hover:text-ivory",
           ].join(" ")}
         >
-          <ImageIcon className="h-4 w-4" aria-hidden="true" />
-          <span>Photo view</span>
+          <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Photo</span>
         </button>
         <button
           type="button"
           aria-pressed={is3D}
           onClick={onSelect3D}
           className={[
-            "inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:min-h-[44px] sm:text-sm",
+            "inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors",
             is3D
               ? "bg-ember text-basalt"
               : "text-ivory/80 hover:text-ivory",
           ].join(" ")}
         >
-          <Compass className="h-4 w-4" aria-hidden="true" />
+          <Compass className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{label3D}</span>
         </button>
       </div>
 
-      {is3D && (
+      {showAutoOrbit && is3D && (
         <button
           type="button"
           aria-pressed={autoOrbit}
           onClick={onToggleAutoOrbit}
           className={[
-            "inline-flex min-h-[40px] min-w-[44px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors sm:min-h-[44px] sm:text-sm",
+            "inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors",
             autoOrbit
               ? "bg-ivory text-basalt"
               : "border border-ivory/25 text-ivory hover:border-ember",

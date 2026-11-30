@@ -202,35 +202,39 @@ export function PropertyLightboxModal({
       role="dialog"
       aria-modal="true"
       aria-label={`${title} photo gallery`}
-      className="fixed inset-0 z-[100] flex flex-col bg-basalt text-ivory"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-basalt/90 p-2 backdrop-blur-sm sm:p-5"
       onClick={onClose}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Top header bar (floating HUD overlay in 360° mode for true edge-to-edge fullscreen) */}
+      <div
+        className="relative flex h-[92dvh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-ivory/15 bg-basalt text-ivory shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+      {/* Top header bar (compact floating HUD overlay in 360° mode) */}
       <div
         className={[
-          "z-20 flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4",
+          "z-20 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 sm:px-5 sm:py-3.5",
           viewMode === "360"
             ? "pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-basalt/85 via-basalt/45 to-transparent"
             : "relative shrink-0 border-b border-ivory/10",
         ].join(" ")}
-        onClick={(e) => e.stopPropagation()}
       >
         <div className="pointer-events-auto min-w-0">
-          <p className="truncate font-display text-lg text-ivory sm:text-2xl">
+          <p className="truncate font-display text-base text-ivory sm:text-xl">
             {title}
           </p>
           {hasMultiple && (
-            <p className="text-xs text-ivory/75">
+            <p className="text-[11px] text-ivory/75 sm:text-xs">
               Photo {safeIndex + 1} of {safeImages.length}
             </p>
           )}
         </div>
 
-        <div className="pointer-events-auto flex flex-wrap items-center gap-2">
+        <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 sm:gap-2">
           <ViewerModeControls
             is3D={viewMode === "360"}
+            label3D="360°"
             autoOrbit={autoOrbit}
             onSelectPhoto={() => setViewMode("photo")}
             onSelect3D={() => {
@@ -244,7 +248,7 @@ export function PropertyLightboxModal({
             <Link
               href={propertyHref}
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-ember px-4 text-xs font-medium text-basalt sm:min-h-[44px]"
+              className="inline-flex min-h-[34px] items-center gap-1 rounded-full bg-ember px-3 text-xs font-medium text-basalt sm:px-3.5"
             >
               <span>View property</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -255,9 +259,9 @@ export function PropertyLightboxModal({
             type="button"
             onClick={onClose}
             aria-label="Close gallery"
-            className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-full border border-ivory/20 bg-basalt/80 text-ivory backdrop-blur-sm hover:border-ember sm:min-h-[44px] sm:min-w-[44px]"
+            className="inline-flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center rounded-full border border-ivory/20 bg-basalt/80 text-ivory backdrop-blur-sm hover:border-ember"
           >
-            <X className="h-5 w-5" aria-hidden="true" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -364,9 +368,22 @@ export function PropertyLightboxModal({
           <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
             <button
               type="button"
+              aria-pressed={autoOrbit}
+              onClick={() => setAutoOrbit((v) => !v)}
+              className={[
+                "inline-flex min-h-[36px] items-center rounded-full px-3 text-xs font-medium transition-colors sm:min-h-[40px]",
+                autoOrbit
+                  ? "bg-ivory text-basalt"
+                  : "border border-ivory/20 bg-basalt/60 text-ivory hover:border-ember",
+              ].join(" ")}
+            >
+              <span>{autoOrbit ? "Auto Orbit: On" : "Auto Orbit: Off"}</span>
+            </button>
+            <button
+              type="button"
               onClick={() => pan(-20, 0)}
               aria-label="Pan left"
-              className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-ivory/20 text-ivory hover:border-ember sm:min-h-[44px] sm:min-w-[44px]"
+              className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-full border border-ivory/20 bg-basalt/60 text-ivory hover:border-ember sm:min-h-[40px] sm:min-w-[40px]"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -374,7 +391,7 @@ export function PropertyLightboxModal({
               type="button"
               onClick={() => pan(0, 15)}
               aria-label="Look up"
-              className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-ivory/20 text-ivory hover:border-ember sm:min-h-[44px] sm:min-w-[44px]"
+              className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-full border border-ivory/20 bg-basalt/60 text-ivory hover:border-ember sm:min-h-[40px] sm:min-w-[40px]"
             >
               <ChevronUp className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -382,7 +399,7 @@ export function PropertyLightboxModal({
               type="button"
               onClick={() => pan(0, -15)}
               aria-label="Look down"
-              className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-ivory/20 text-ivory hover:border-ember sm:min-h-[44px] sm:min-w-[44px]"
+              className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-full border border-ivory/20 bg-basalt/60 text-ivory hover:border-ember sm:min-h-[40px] sm:min-w-[40px]"
             >
               <ChevronDown className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -390,7 +407,7 @@ export function PropertyLightboxModal({
               type="button"
               onClick={() => pan(20, 0)}
               aria-label="Pan right"
-              className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-ivory/20 text-ivory hover:border-ember sm:min-h-[44px] sm:min-w-[44px]"
+              className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-full border border-ivory/20 bg-basalt/60 text-ivory hover:border-ember sm:min-h-[40px] sm:min-w-[40px]"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -398,7 +415,7 @@ export function PropertyLightboxModal({
               type="button"
               onClick={() => setFov((f) => Math.max(40, f - 10))}
               aria-label="Zoom in"
-              className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-ivory/20 text-ivory hover:border-ember sm:min-h-[44px] sm:min-w-[44px]"
+              className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-full border border-ivory/20 bg-basalt/60 text-ivory hover:border-ember sm:min-h-[40px] sm:min-w-[40px]"
             >
               <ZoomIn className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -406,21 +423,22 @@ export function PropertyLightboxModal({
               type="button"
               onClick={() => setFov((f) => Math.min(95, f + 10))}
               aria-label="Zoom out"
-              className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-ivory/20 text-ivory hover:border-ember sm:min-h-[44px] sm:min-w-[44px]"
+              className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-full border border-ivory/20 bg-basalt/60 text-ivory hover:border-ember sm:min-h-[40px] sm:min-w-[40px]"
             >
               <ZoomOut className="h-4 w-4" aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={resetCamera}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-ivory/20 px-3.5 text-xs font-medium text-ivory hover:border-ember sm:min-h-[44px]"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-ivory/20 bg-basalt/60 px-3 text-xs font-medium text-ivory hover:border-ember sm:min-h-[40px]"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Reset view</span>
+              <span>Reset</span>
             </button>
           </div>
         </div>
       )}
+      </div>
     </div>,
     document.body
   );
